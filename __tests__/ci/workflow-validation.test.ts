@@ -50,8 +50,9 @@ describe('GitHub Actions Workflow Configuration', () => {
       workflow = yaml.parse(content);
     });
 
-    it('should trigger on *-release tags', () => {
-      expect(workflow.on.push.tags).toEqual(['*-release']);
+    it('should deploy only on workflow_dispatch', () => {
+      expect(workflow.on.push).toBeUndefined();
+      expect(workflow.on.workflow_dispatch).toBeDefined();
     });
 
     it('should deploy with Kamal to production with image version', () => {
