@@ -4,9 +4,6 @@
 name: Deploy web to DigitalOcean (prod)
 
 on:
-  push:
-    tags:
-      - "*-release"
   workflow_dispatch:
     inputs:
       version:
